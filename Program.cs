@@ -35,29 +35,26 @@ namespace TaskManager
                 Id = nextId,
                 IsCompleted = false,
             };
-            title = Console.ReadLine();
             _tasks.Add(newTask);
             Console.WriteLine($"Задача '{title}' успешно добавлена с ID '{nextId}' ");
             nextId++;
         }
         public void RemoveTask(string title)
         {
-            TaskItem ReTask = new TaskItem()
-            {
-               Name = title,
-               Id =nextId,
-               IsCompleted =false,
-            };
             Console.WriteLine("Введите ID выбранной задачи для её удаления.");
             var idCheck = Console.ReadLine();
-            _tasks.Remove(ReTask);
+            _tasks.RemoveAt(nextId);
         }
         public void CheckTasks()
         {
             foreach (var item in _tasks)
             {
                 Console.WriteLine(item.Name);
+                Console.WriteLine(item.Id);
+                Console.WriteLine(item.CreatedAt);
+                Console.WriteLine("");
             }
         }
     }
 }
+
