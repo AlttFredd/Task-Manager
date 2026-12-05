@@ -1,6 +1,3 @@
-using System;
-using System.Collections.Generic;
-
 namespace TaskManager
 {
      class Program
@@ -12,7 +9,7 @@ namespace TaskManager
 
             while (true)
             {
-                Console.WriteLine("---> Менеждер Задач <---");
+                Console.WriteLine("---> Менеджер Задач <---");
                 Console.WriteLine("1. Посмотреть все задачи");
                 Console.WriteLine("2. Создать задачу");
                 Console.WriteLine("3. Удалить задачу");
@@ -43,7 +40,6 @@ namespace TaskManager
                     var input = Console.ReadLine();
                     int id = int.Parse(input);
                     manager.RemoveTask(id);
-                    Console.WriteLine($"Задача с ID: " + id + " успешно удалена");
                     Console.WriteLine("");
                     Console.WriteLine("Введите любую клавишу для выхода:");
                     Console.ReadKey();
@@ -112,6 +108,7 @@ namespace TaskManager
                 return;
             }
             _tasks.RemoveAt(index);
+            Console.WriteLine($"Задача с ID: " + id + " успешно удалена");
         }
         public void CheckTasks()
         {
@@ -176,7 +173,6 @@ namespace TaskManager
         }
         public void FullChangeTitle()
         {
-            TaskManager manager = new TaskManager();
             Console.Clear();
             if (_tasks.Count == 0)
             {
@@ -189,7 +185,7 @@ namespace TaskManager
             string _id = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(_id))
             {
-                Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
+                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения.");
                 Console.ReadKey();
                 Console.Clear();
                 return;
@@ -199,12 +195,12 @@ namespace TaskManager
             string newTask = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(newTask))
             {
-                Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
+                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения.");
                 Console.ReadKey();
                 Console.Clear();
                 return;
             }
-            manager.ChangeTitle(id, newTask);
+            ChangeTitle(id, newTask);
             Console.WriteLine("Нажмите любую клавишу для продолжения:");
             Console.ReadKey();
             Console.Clear();
