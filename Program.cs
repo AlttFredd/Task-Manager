@@ -51,30 +51,7 @@ namespace TaskManager
                 }
                 else if (number == "4")
                 {
-                    Console.Clear();
-                    Console.Write("Введите ID задачи, у которой хотите изменить название: ");
-                    string _id = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(_id))
-                    {
-                        Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
-                        Console.ReadKey();
-                        Console.Clear();
-                        return;
-                    }
-                    var id = int.Parse(_id);
-                    Console.WriteLine("Введите новое название задачи: ");
-                    string newTask = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(newTask))
-                    {
-                        Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
-                        Console.ReadKey();
-                        Console.Clear();
-                        return;
-                    }
-                    manager.ChangeTitle(id, newTask);
-                    Console.WriteLine("Нажмите любую клавишу для продолжения:");
-                    Console.ReadKey();
-                    Console.Clear();
+                    manager.FullChangeTitle();
                 }
 
                 else if (number == "9")
@@ -175,20 +152,11 @@ namespace TaskManager
         }
         public void ChangeTitle(int id, string newTask)
         {
-
             Console.Clear();
-            if (_tasks.Count == 0)
-            {
-                Console.WriteLine("У вас сейчас нет задач, которые можно бы было изменить. Нажмите любую клавишу для продолжения.");
-                Console.ReadKey();
-                Console.Clear();
-                return;
-            }
-            
             int index = _tasks.FindIndex(t => t.Id == id);
             if (index == -1)
             {
-                Console.WriteLine("Задача с ID" + index + "не найдена. Нажмите любую клавишу для продолжения.");
+                Console.WriteLine("Задача с ID " + index + " не найдена. Нажмите любую клавишу для продолжения.");
                 Console.ReadKey();
                 Console.Clear();
                 return;
@@ -203,9 +171,43 @@ namespace TaskManager
             }
             else
             {
-                Console.WriteLine("Имя задачи с ID" + id + "успешно заменено на:" + newTask);
+                Console.WriteLine("Имя задачи с ID " + id + " успешно заменено на: " + newTask);
             }
         }
-           
+        public void FullChangeTitle()
+        {
+            TaskManager manager = new TaskManager();
+            Console.Clear();
+            if (_tasks.Count == 0)
+            {
+                Console.WriteLine("У вас сейчас нет задач, которые можно бы было изменить. Нажмите любую клавишу для продолжения.");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            Console.Write("Введите ID задачи, у которой хотите изменить название: ");
+            string _id = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(_id))
+            {
+                Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            var id = int.Parse(_id);
+            Console.WriteLine("Введите новое название задачи: ");
+            string newTask = Console.ReadLine();
+            if (string.IsNullOrWhiteSpace(newTask))
+            {
+                Console.WriteLine("Ошибка. Нажмите любую клавшу для продолжения.");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            manager.ChangeTitle(id, newTask);
+            Console.WriteLine("Нажмите любую клавишу для продолжения:");
+            Console.ReadKey();
+            Console.Clear();
+        }
     }
 }
