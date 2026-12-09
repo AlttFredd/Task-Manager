@@ -1,6 +1,7 @@
+
 namespace TaskManager
 {
-     class Program
+    class Program
     {
 
         static void Main(string[] args)
@@ -39,8 +40,9 @@ namespace TaskManager
                     Console.Write("Введите ID задачи для её удаления: ");
                     var input = Console.ReadLine();
                     int id = int.Parse(input);
+
                     manager.RemoveTask(id);
-                    Console.WriteLine("");
+                    Console.WriteLine(string.Empty);
                     Console.WriteLine("Введите любую клавишу для выхода:");
                     Console.ReadKey();
                     Console.Clear();
@@ -134,7 +136,7 @@ namespace TaskManager
                 Console.WriteLine(item.CreatedAt);
                 if (item.IsCompleted == false)
                 {
-                    Console.WriteLine("Статус: задача невыполнена");
+                    Console.WriteLine("Статус: задача не выполнена");
                 }
                 else if (item.IsCompleted == true)
                 {
@@ -142,7 +144,7 @@ namespace TaskManager
                 }
                 Console.WriteLine("--------------------------------------------");
                 numbers++;
-                Console.WriteLine("");
+                Console.WriteLine(string.Empty);
             }
             Console.WriteLine("Нажмите любую клавишу для выхода:");
             Console.ReadKey();
