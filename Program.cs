@@ -64,6 +64,7 @@ namespace TaskManager
                     Console.WriteLine("Нажмите любую клавишу для выхода:");
                     Console.ReadKey();
                     Console.Clear();
+                    Console.WriteLine("Спасибо за использование!");
                     return;
                 }
                 else if (number == null)
