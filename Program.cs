@@ -1,4 +1,5 @@
 
+
 namespace TaskManager
 {
     class Program
@@ -6,7 +7,7 @@ namespace TaskManager
 
         static void Main(string[] args)
         {
-            TaskManager manager = new TaskManager();
+            TaskManager manager = new TaskManager();   
 
             while (true)
             {
@@ -15,6 +16,7 @@ namespace TaskManager
                 Console.WriteLine("2. Создать задачу");
                 Console.WriteLine("3. Удалить задачу");
                 Console.WriteLine("4. Изменить название задачи");
+                Console.WriteLine("5. Сделать задачу выполненной");
                 Console.WriteLine("9. Выход");
                 string number = Console.ReadLine();
                 if (number == "1")
@@ -50,6 +52,10 @@ namespace TaskManager
                 else if (number == "4")
                 {
                     manager.FullChangeTitle();
+                }
+                else if (number == "5")
+                {
+                    manager.FullChangeMark();
                 }
 
                 else if (number == "9")
@@ -155,12 +161,11 @@ namespace TaskManager
             int index = _tasks.FindIndex(t => t.Id == id);
             if (index == -1)
             {
-                Console.WriteLine("Задача с ID " + index + " не найдена. Нажмите любую клавишу для продолжения.");
+                Console.WriteLine("Задача с ID " + id + " не найдена. Нажмите любую клавишу для продолжения:");
                 Console.ReadKey();
                 Console.Clear();
                 return;
             }
-            _tasks[index].Name = newTask.Trim();
             if (string.IsNullOrWhiteSpace(newTask))
             {
                 Console.WriteLine("Имя для задачи обязательно. Нажмите любую клавишу для продолжения:");
@@ -172,6 +177,7 @@ namespace TaskManager
             {
                 Console.WriteLine("Имя задачи с ID " + id + " успешно заменено на: " + newTask);
             }
+            _tasks[index].Name = newTask.Trim();
         }
         public void FullChangeTitle()
         {
@@ -187,7 +193,7 @@ namespace TaskManager
             string _id = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(_id))
             {
-                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения.");
+                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения:");
                 Console.ReadKey();
                 Console.Clear();
                 return;
@@ -197,7 +203,7 @@ namespace TaskManager
             string newTask = Console.ReadLine();
             if (string.IsNullOrWhiteSpace(newTask))
             {
-                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения.");
+                Console.WriteLine("Ошибка. Нажмите любую клавишу для продолжения:");
                 Console.ReadKey();
                 Console.Clear();
                 return;
@@ -207,5 +213,52 @@ namespace TaskManager
             Console.ReadKey();
             Console.Clear();
         }
+        public void ChangeMark(int id)
+        {
+            Console.Clear();
+            int index = _tasks.FindIndex(t => t.Id == id);
+            if (index == -1)
+            {
+                Console.WriteLine("Задача с ID " + id + " не найдена. Нажмите любую клавишу для продолжения:");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            if (_tasks[index].IsCompleted == true)
+            {
+                Console.WriteLine("Задача уже выполнена. Нажмите любую клавишу для продолжения:");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            _tasks[index].IsCompleted = true;
+            Console.WriteLine("Задача получила статус выполненной. Нажмите любую клавишу для продолжения:");
+            Console.ReadKey();
+            Console.Clear();
+            return;
+        }
+        public void FullChangeMark()
+        {
+            Console.Clear();
+            if (_tasks.Count == 0)
+            {
+                Console.WriteLine("У вас нет задач, которым можно изменить статус. Нажмите любую клавишу для продолжения:");
+                Console.ReadKey();
+                Console.Clear();
+                return;
+            }
+            Console.Write("Введите ID задачи, которую хотите отметить выполненной: ");
+            string id = Console.ReadLine();
+            if (int.TryParse(id, out int _id))
+            {
+                ChangeMark(_id);
+            }
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("Можно ввести только ID задачи. Нажмите любую клавишу для продолжения:");
+                Console.ReadKey();
+                Console.Clear();
+            }
+        }
     }
-}
